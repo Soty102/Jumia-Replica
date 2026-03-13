@@ -1,0 +1,758 @@
+/* =================================
+   1. General & Root Variables
+   ================================= */
+:root {
+  --brand: #f68b1e;
+  --brand-dark: #e4811b;
+  --bg: #f1f1f2;
+  --surface: #ffffff;
+  --text: #313133;
+  --muted: #75757a;
+  --border: #e6e6e6;
+  --danger: #e61601;
+  --radius: 4px;
+  --shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: #BF80FF;
+  color: var(--text);
+  font-family: Arial, sans-serif;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.container {
+  width: 90%;
+  margin: 0 auto;
+}
+
+.page {
+  padding: 14px 0 26px;
+}
+
+.margin-top {
+  margin-top: 20px;
+}
+
+/* =================================
+   2. Utility & Banners
+   ================================= */
+.utility-strip {
+  background-color: #e6e6e6fa;
+}
+#shield-icon {
+  color: var(--muted);
+}
+#shield-icon:hover {
+  color: rgb(43, 93, 170);
+}
+
+.utility-strip img {
+  width: 100px;
+}
+
+.utility-inner {
+  height: 50px;
+  display: flex;
+  align-items: center;
+}
+
+.sell-link {
+  font-size: 0.8rem;
+  color: var(--brand-dark);
+  font-weight: 700;
+}
+.sell-link i {
+  color: whitesmoke;
+  border-radius: 50px;
+  background-color: var(--brand);
+  font-size: 0.7rem;
+  padding: 5px;
+}
+.sell-link:hover {
+  text-decoration: underline;
+}
+
+.eco-links {
+  display: flex;
+  justify-content: center;
+  margin: 0 auto;
+  gap: 16px;
+}
+
+.eco-links img {
+  width: inherit;
+  height: 40px;
+  object-fit: cover;
+  margin-top: -13px;
+}
+
+.eco-links a {
+  color: #787878;
+  font-size: 0.73rem;
+  font-weight: 700;
+  margin-top: 20px;
+}
+
+.eco-links a:hover {
+  color: var(--brand);
+}
+
+.top-banner {
+  background: #BF80FF;
+}
+
+.top-banner .container {
+  width: 100%;
+  max-width: 1200px;
+  display: flex;
+  justify-content: center;
+}
+
+.top-banner img {
+  width: 100%;
+  height: auto;
+  max-height: 80px;
+  object-fit: contain;
+  object-position: center;
+  display: block;
+}
+
+/* =================================
+   3. Header
+   ================================= */
+.header {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.header-inner {
+  min-height: 72px;
+  display: grid;
+  grid-template-columns: auto minmax(320px, 1fr) auto;
+  align-items: center;
+  gap: 18px;
+}
+
+.hamburger {
+  display: none;
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  cursor: pointer;
+}
+
+.brand img {
+  width: 145px;
+  display: block;
+}
+
+.search {
+  background: var(--surface);
+  border: 1px solid #b7b7b7;
+  border-radius: var(--radius);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+}
+
+.search i {
+  color: #858585;
+  padding: 0 10px;
+}
+
+.search input {
+  border: 0;
+  outline: 0;
+  height: 42px;
+  flex: 1;
+  font-size: 0.92rem;
+}
+
+.search button {
+  height: 42px;
+  border: 0;
+  background: var(--brand);
+  color: #fff;
+  font-weight: 700;
+  padding: 0 18px;
+  cursor: pointer;
+}
+
+.search button:hover {
+  background: var(--brand-dark);
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-size: 0.93rem;
+  font-weight: 700;
+}
+
+.actions a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.actions a:hover {
+  color: var(--brand);
+}
+
+/* =================================
+   4. Main Content
+   ================================= */
+
+/* 4.1 Hero Grid */
+.hero-grid {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: 220px 1fr; /* Adjusted for 2 columns */
+}
+
+/* 4.2 Category Menu */
+.category-menu {
+  position: relative;
+}
+
+.category-menu,
+.hero-slider,
+.side-cards,
+.quick-item,
+.panel,
+.product {
+  background: var(--surface);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.category-menu ul {
+  list-style: none;
+}
+
+.category-link {
+  min-height: 31px;
+  border-bottom: 1px solid #f1f1f1;
+  padding: 7px 10px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 0.86rem;
+  cursor: pointer;
+  width: 100%;
+  color: inherit;
+  text-decoration: none;
+}
+
+.category-menu li:last-child .category-link {
+  border-bottom: 0;
+}
+
+.category-menu li:hover .category-link {
+  color: var(--brand);
+  background: #fff6ed;
+}
+
+.category-menu li:hover .category-link .active-text {
+  color: var(--brand);
+  font-weight: bold;
+}
+
+.mobile-menu-top {
+  display: none;
+}
+
+/* 4.3 Mega Sub-Menu (on hover) */
+.category-menu li {
+  position: static;
+}
+
+.sub-menu {
+  display: none;
+  position: absolute;
+  top: 0;
+  left: 100%;
+  width: 726px;
+  height: 385px;
+  min-height: 350px;
+  background: #fff;
+  z-index: 9;
+  padding: 25px;
+  box-shadow: 15px 0 30px rgba(0, 0, 0, 0.1);
+  border-left: 1px solid #f1f1f1;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+  box-sizing: border-box;
+}
+
+.category-menu li:hover .sub-menu {
+  display: grid;
+}
+
+.sub-column h3 {
+  font-size: 0.75rem;
+  font-weight: bold;
+  color: #313133;
+  border-bottom: 1px solid #f1f1f1;
+  padding-bottom: 5px;
+  margin-bottom: 10px;
+  text-transform: uppercase;
+}
+
+.sub-column a {
+  display: block;
+  font-size: 0.82rem;
+  color: #75757a;
+  padding: 3px 0;
+  text-decoration: none;
+}
+
+.sub-column a:hover {
+  color: var(--brand);
+  text-decoration: underline;
+}
+
+.margin-top-sub {
+  margin-top: 25px;
+}
+
+/* 4.4 Hero Slider */
+.hero-slider {
+  position: relative;
+  min-height: 384px;
+  overflow: hidden;
+}
+
+.slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.slide.active {
+  opacity: 1;
+}
+
+.slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+}
+
+.dots {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 12px;
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+}
+
+.dot {
+  width: 10px;
+  height: 10px;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.72);
+  cursor: pointer;
+}
+
+.dot.active {
+  background: var(--brand);
+}
+
+/* 4.5 Side Cards (Not in current HTML) */
+.side-cards {
+  padding: 8px;
+  display: grid;
+  gap: 8px;
+}
+
+.side-card {
+  border: 1px solid #efefef;
+  border-radius: var(--radius);
+  min-height: 118px;
+  padding: 10px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.side-card img {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.side-card h3 {
+  font-size: 0.88rem;
+  margin-bottom: 4px;
+}
+
+.side-card p {
+  font-size: 0.77rem;
+  color: var(--muted);
+}
+
+/* =================================
+   5. Quick Links
+   ================================= */
+.quick-links {
+  margin-top: 12px;
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 10px;
+}
+
+.quick-item {
+  padding: 10px;
+  text-align: center;
+}
+
+.quick-item:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.1);
+}
+
+.quick-item img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: 3px;
+}
+
+.quick-item span {
+  display: block;
+  margin-top: 8px;
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+/* =================================
+   6. Product Panels & Grids
+   ================================= */
+.panel {
+  margin-top: 14px;
+  overflow: hidden;
+}
+
+.panel-head {
+  min-height: 44px;
+  padding: 10px 14px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border-bottom: 1px solid var(--border);
+}
+
+.panel-head h2 {
+  font-size: 1.02rem;
+}
+
+.panel-head a {
+  margin-left: auto;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.flash-head {
+  background: var(--danger);
+  border-bottom: 0;
+  color: #fff;
+}
+
+#flash-time {
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.product-grid {
+  padding: 12px;
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 12px;
+}
+
+.product {
+  position: relative;
+  box-shadow: none;
+  border: 1px solid #f2f2f2;
+  padding: 10px;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.product:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.1);
+}
+
+.product img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: 3px;
+}
+
+.badge {
+  position: absolute;
+  right: 8px;
+  top: 8px;
+  background: #fdeee3;
+  color: var(--brand-dark);
+  font-size: 0.72rem;
+  font-weight: 700;
+  border-radius: 2px;
+  padding: 2px 5px;
+}
+
+.name {
+  margin-top: 8px;
+  font-size: 0.84rem;
+  min-height: 35px;
+}
+
+.price {
+  font-size: 0.93rem;
+  font-weight: 700;
+}
+
+.old {
+  font-size: 0.76rem;
+  color: #909090;
+  text-decoration: line-through;
+}
+
+.stock {
+  margin-top: 8px;
+  height: 6px;
+  background: #f3f3f3;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.stock span {
+  display: block;
+  height: 100%;
+  background: var(--brand);
+}
+
+/* =================================
+   7. About Section
+   ================================= */
+.about-section {
+  background: var(--surface);
+  padding: 25px 30px;
+  margin: 25px 0;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.about-section h2 {
+  font-size: 1.1rem;
+  margin-bottom: 20px;
+}
+
+.about-section h3 {
+  font-size: 0.95rem;
+  font-weight: 700;
+  margin-top: 20px;
+  margin-bottom: 10px;
+}
+
+.about-section p {
+  font-size: 0.8rem;
+  line-height: 1.7;
+  margin-bottom: 12px;
+  color: var(--muted);
+}
+
+.about-section a {
+  color: var(--brand-dark);
+}
+
+/* =================================
+   8. Footer
+   ================================= */
+.footer {
+  background-color: #313133;
+  color: white;
+  padding: 40px 8%;
+  font-size: 13px;
+}
+
+/* 8.1 Footer Top (Newsletter & App) */
+.footer-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 30px;
+  border-bottom: 1px solid #535357;
+}
+
+.footer-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 20px;
+  margin-top: 20px;
+  border-top: 1px solid #535357;
+}
+
+.newsletter-section,
+.app-download-section {
+  flex: 1;
+}
+
+.newsletter-section h3,
+.app-download-section h3 {
+  font-size: 1rem;
+  margin-bottom: 10px;
+}
+
+.newsletter-section p {
+  font-size: 0.8rem;
+  color: #ccc;
+  margin-bottom: 10px;
+  line-height: 1.5;
+}
+
+.newsletter-section a {
+  text-decoration: underline;
+}
+
+.agreement {
+  margin: 15px 0;
+  font-size: 0.8rem;
+}
+
+.subscribe-form {
+  margin-top: 10px;
+  display: flex;
+  gap: 10px;
+}
+
+.subscribe-form input {
+  padding: 10px;
+  width: 250px;
+  border: 1px solid #75757a;
+  background: #313133;
+  color: white;
+  border-radius: 4px;
+}
+
+.subscribe-form button {
+  padding: 10px 20px;
+  background-color: white;
+  color: #313133;
+  border: 1px solid white;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.app-download-section {
+  padding-left: 40px;
+}
+
+.app-badges {
+  display: flex;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.app-badges .badge {
+  display: inline-block;
+  padding: 8px 15px;
+  background: #000;
+  border: 1px solid #fff;
+  border-radius: 5px;
+}
+
+/* 8.2 Footer Section */
+.footer-logo img {
+  width: 145px;
+  filter: brightness(0) invert(1);
+  margin-right: 90px;
+}
+
+.footer-section h4 {
+  margin-bottom: 15px;
+  font-size: 1rem;
+  text-transform: uppercase;
+}
+/* 8.2 Footer Columns */
+.footer-columns {
+  display: flex;
+  justify-content: space-between;
+  padding-top: 30px;
+  gap: 30px;
+}
+
+.column {
+  flex: 1;
+}
+
+.column h4 {
+  margin-bottom: 15px;
+  font-size: 1rem;
+  text-transform: uppercase;
+}
+
+.intl-list {
+  list-style: none;
+  display: flex;
+  gap: 15px;
+}
+.column ul {
+  list-style: none;
+}
+
+.column ul li {
+  margin-bottom: 8px;
+}
+
+.column ul li a,
+.column li {
+  color: #ccc;
+  text-decoration: none;
+  font-size: 0.8rem;
+}
+
+.column ul li a:hover {
+  text-decoration: underline;
+}
+
+.social-icons {
+  display: flex;
+  gap: 15px;
+  font-size: 20px;
+  color: #ccc;
+}
+
+.payment-methods,
+.brands {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
