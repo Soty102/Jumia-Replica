@@ -91,3 +91,21 @@ if (menuToggle && categoryMenu) {
     });
   }
 }
+
+// Card Slider Navigation
+const sliders = document.querySelectorAll('.slider-container');
+
+sliders.forEach(container => {
+  const track = container.querySelector('.card-slider');
+  const prevBtn = container.querySelector('.prev-arrow');
+  const nextBtn = container.querySelector('.next-arrow');
+
+  if (track && prevBtn && nextBtn) {
+    prevBtn.addEventListener('click', () => {
+      track.scrollBy({ left: -500, behavior: 'smooth' });
+    });
+    nextBtn.addEventListener('click', () => {
+      track.scrollBy({ left: 500, behavior: 'smooth' });
+    });
+  }
+});

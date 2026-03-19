@@ -8,18 +8,16 @@
     grid-column: 1 / -1;
     grid-template-columns: repeat(3, 1fr);
   }
-
-  .quick-links {
-    grid-template-columns: repeat(3, 1fr);
-  }
-
-  .product-grid {
-    grid-template-columns: repeat(3, 1fr);
-  }
 }
 
 /* Mobile / Portrait Tablet */
 @media (max-width: 780px) {
+
+  body{
+    background-color: whitesmoke;
+  }
+
+
   .top-banner .container {
     justify-content: center;
   }
@@ -147,23 +145,60 @@
   }
 
   .hero-slider {
-    min-height: 252px;
+    min-height: 150px; /* Reduced height for better mobile aspect ratio */
+    display: flex;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-snap-type: x mandatory;
+    gap: 15px; /* Increased gap between photos */
+    padding: 0 10px 15px; /* Add padding so shadows/edges are visible */
+    background: transparent; /* Remove white box from container */
+    box-shadow: none;
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none; /* Firefox */
+  }
+
+  .hero-slider::-webkit-scrollbar {
+    display: none; /* Chrome/Safari */
+  }
+
+  .slide {
+    position: static;
+    min-width: 88%; /* Slightly wider card */
+    opacity: 1 !important;
+    scroll-snap-align: center;
+    border-radius: 4px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15); /* Card shadow */
+    overflow: hidden;
+  }
+
+  .slide img {
+    object-fit: cover;
+  }
+
+  .dots {
+    display: none;
   }
 
   .side-cards {
-    grid-template-columns: 1fr;
+    grid-template-columns: 3fr;
   }
 
   /* Grids */
-  .quick-links,
   .product-grid {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(3, 1fr);
   }
 
   .panel-head {
     flex-wrap: wrap;
     row-gap: 6px;
   }
+
+  #flash-time{
+    margin-left: 0;
+  }
+
 
   .panel-head a {
     margin-left: 0;
@@ -176,9 +211,16 @@
     text-align: center;
     gap: 20px;
   }
-
+  .footer-logo img {
+    margin: 0 auto;
+    text-align: center;
+  }
   .subscribe-form {
     flex-direction: column;
+    width: 100%;
+  }
+
+  .subscribe-form input {
     width: 100%;
   }
 
@@ -196,5 +238,15 @@
     flex-direction: column;
     gap: 20px;
     text-align: center;
+  }
+
+  .social-icons,
+  .payment-methods {
+    justify-content: center;
+  }
+
+  /* Hide arrows on mobile touch screens */
+  .slider-arrow {
+    display: none;
   }
 }

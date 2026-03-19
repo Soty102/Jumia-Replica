@@ -3,6 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="author"   content="Soty" />
     <title>Jumia Replica | Home</title>
     <link rel="stylesheet" href="fonts/css/all.css" />
     <link rel="stylesheet" href="css/style.css" />
@@ -10,7 +11,7 @@
   </head>
   <body>
 
-    <section class="top-banner">
+    <section class="top-banner" id="top-banner">
       <div class="container">
         <img src="images/BD_Desktop_top-strip.gif" alt="Top campaign banner" />
       </div>
@@ -505,17 +506,26 @@
 
       </section>
 
-      <section class="quick-links" aria-label="Quick links">
-        <a class="quick-item" href="#"><img src="images/jumia-delivery_220x220.png" alt="Free Delivery" /><span>Free Delivery</span></a>
-        <a class="quick-item" href="#"><img src="images/deal-reloaded-3.png" alt="Deal Reloaded" /><span>Deal Reloaded</span></a>
-        <a class="quick-item" href="#"><img src="images/clearance_220x220.png" alt="Clearance Sale" /><span>Clearance Sale</span></a>
-        <a class="quick-item" href="#"><img src="images/awoof_220x220.png" alt="Awoof Deals" /><span>Awoof Deals</span></a>
-        <a class="quick-item" href="#"><img src="images/groceries_220x220.png" alt="Groceries" /><span>Groceries</span></a>
-        <a class="quick-item" href="#"><img src="images/video-games_220x220.png" alt="Gaming Store" /><span>Gaming Store</span></a>
+      <section class="slider-container quick-links-wrapper" aria-label="Quick links">
+        <button class="slider-arrow prev-arrow"><i class="fa-solid fa-angle-left"></i></button>
+        <div class="card-slider">
+          <a class="quick-item" href="#"><img src="images/jumia-delivery_220x220.png" alt="Free Delivery" /><span>Free Delivery</span></a>
+          <a class="quick-item" href="#"><img src="images/deal-reloaded-3.png" alt="Deal Reloaded" /><span>Deal Reloaded</span></a>
+          <a class="quick-item" href="#"><img src="images/clearance_220x220.png" alt="Clearance Sale" /><span>Clearance Sale</span></a>
+          <a class="quick-item" href="#"><img src="images/awoof_220x220.png" alt="Awoof Deals" /><span>Awoof Deals</span></a>
+          <a class="quick-item" href="#"><img src="images/groceries_220x220.png" alt="Groceries" /><span>Groceries</span></a>
+          <a class="quick-item" href="#"><img src="images/video-games_220x220.png" alt="Gaming Store" /><span>Gaming Store</span></a>
+          <!-- Duplicates for slider effect -->
+          <a class="quick-item" href="#"><img src="images/jumia-delivery_220x220.png" alt="Free Delivery" /><span>Free Delivery</span></a>
+          <a class="quick-item" href="#"><img src="images/deal-reloaded-3.png" alt="Deal Reloaded" /><span>Deal Reloaded</span></a>
+          <a class="quick-item" href="#"><img src="images/clearance_220x220.png" alt="Clearance Sale" /><span>Clearance Sale</span></a>
+        </div>
+        <button class="slider-arrow next-arrow"><i class="fa-solid fa-angle-right"></i></button>
       </section>
 
       <section class="panel">
         <header class="panel-head flash-head">
+          <i id="flash-time-tag" class="fa-solid fa-tag"></i>
           <h2>Flash Sale</h2>
           <p id="flash-time">Time Left: --h : --m : --s</p>
           <a href="#">SEE ALL</a>
@@ -807,6 +817,7 @@
     </div>
 
     <footer class="footer">
+      <div id="footer-top">
         <div class="footer-top">
             <a href="#" class="footer-logo">
                 <img src="images/logo bg.png" alt="Jumia">
@@ -826,6 +837,7 @@
                     
                 </div>
             </div>
+        </div>
         </div>
 
         <div class="footer-columns">
